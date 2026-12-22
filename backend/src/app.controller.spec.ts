@@ -1,14 +1,27 @@
 import { Test } from '@nestjs/testing';
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { AppModule } from './app.module';
+import { DashboardController } from './dashboard/dashboard.controller';
+import { InsightsController } from './insights/insights.controller';
+import { ServicesController } from './services/services.controller';
+import { TrendsController } from './trends/trends.controller';
+import { UsageDataLoader } from './usage/usage-data.loader';
 
-describe('AppController', () => {
-  it('returns the starter greeting', async () => {
-    const moduleRef = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [AppService],
-    }).compile();
-
-    expect(moduleRef.get(AppController).getHello()).toBe('Hello World!');
-  });
+it('combines all four dashboard sections with a single filter pass', async () => {
+  const app = await Test.createTestingModule({ imports: [AppModule] }).compile();
+  try {
+    const filters = { service: 'search', from: '2026-10-17' };
+    const records = jest.spyOn(app.get(UsageDataLoader), 'records');
+    const result = app.get(AppController).dashboard(filters);
+    expect(records).toHaveBeenCalledTimes(1);
+    expect(result).toEqual({
+      summary: app.get(DashboardController).summary(filters),
+      services: app.get(ServicesController).list(filters),
+      trends: app.get(TrendsController).daily(filters),
+      insights: app.get(InsightsController).alerts(filters),
+    });
+    expect(result.summary.records).toBe(14);
+  } finally {
+    await app.close();
+  }
 });

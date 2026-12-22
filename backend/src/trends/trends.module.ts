@@ -1,0 +1,12 @@
+import { UsageModule } from '../usage/usage.module';
+import { Module } from '@nestjs/common';
+import { TrendsController } from './trends.controller';
+import { TrendsService } from './trends.service';
+
+@Module({
+  imports: [UsageModule],
+  controllers: [TrendsController],
+  providers: [TrendsService],
+  exports: [TrendsService],
+})
+export class TrendsModule {}
