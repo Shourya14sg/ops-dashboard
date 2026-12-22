@@ -8,7 +8,7 @@ npm ci
 npm start
 ```
 
-Open [the summary](http://localhost:3000/api/dashboard/summary). Set `PORT` to change the port. Use `npm run start:dev` for watch mode, `npm test` for Jest and `npm run build` to compile. Keep the data directory next to the compiled dist directory.
+Open [the summary](http://localhost:5001/api/dashboard/summary). Set `PORT` to change the port. Use `npm run start:dev` for watch mode, `npm test` for Jest and `npm run build` to compile. Keep the data directory next to the compiled dist directory.
 
 ## Read-only endpoints
 
@@ -25,7 +25,7 @@ Open [the summary](http://localhost:3000/api/dashboard/summary). Set `PORT` to c
 Use `service` for an exact match, `search` for a substring, and `from` and `to` for inclusive dates. Names are case-insensitive. The detail path sets the service. Quality always covers the full snapshot. Invalid filters return 400 and unknown detail paths return 404.
 
 ```sh
-curl 'http://localhost:3000/api/trends?service=search&from=2026-10-24&to=2026-10-30'
+curl 'http://localhost:5001/api/trends?service=search&from=2026-10-24&to=2026-10-30'
 ```
 
 ## Data decisions

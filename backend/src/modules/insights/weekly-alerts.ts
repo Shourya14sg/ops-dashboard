@@ -14,13 +14,20 @@ export function insights(rows: Usage[]): Insight[] {
     const previous = records.filter(r => r.date >= start && r.date < middle);
     const current = records.filter(r => r.date >= middle);
     if (previous.length !== 7 || current.length !== 7) return [];
-    const before = summarize(previous).errorRatePct;
-    const after = summarize(current).errorRatePct;
-    if (before === null || after === null || after - before < 0.5) return [];
+    const before = summarize(previous);
+    const after = summarize(current);
+    if (before.errorRatePct === null || after.errorRatePct === null) return [];
+
+    // Compare the exact fractions against 0.5 percentage points (1/200).
+    const denominator = BigInt(before.requests) * BigInt(after.requests);
+    const increase = BigInt(after.errors) * BigInt(before.requests)
+      - BigInt(before.errors) * BigInt(after.requests);
+    if (increase * 200n < denominator) return [];
+    const change = 100 * Number(increase) / Number(denominator);
     return [{
       service, type: 'rising-error-rate', previousStart: start, currentStart: middle, end,
-      previousRatePct: before, currentRatePct: after,
-      changePercentagePoints: Number((after - before).toFixed(4)),
+      previousRatePct: before.errorRatePct, currentRatePct: after.errorRatePct,
+      changePercentagePoints: Number(change.toFixed(4)),
     }];
   }).sort((a, b) => b.changePercentagePoints - a.changePercentagePoints);
 }

@@ -14,3 +14,10 @@ it('does not invent rates or costs for missing data', () => {
   expect(summarize([])).toMatchObject({ errorRatePct: null, costUsd: null, avgDailyP95Ms: null });
   expect(summarize([{ ...rows[0], requests: 0, errors: 0 }]).errorRatePct).toBeNull();
 });
+
+it('reports the snapshot totals with measurement coverage', () => {
+  expect(summarize(rows)).toMatchObject({
+    requests: 44229319, errors: 167518, errorRatePct: 0.3787,
+    costUsd: 16713.25, costRows: 238, latencyRows: 237,
+  });
+});
