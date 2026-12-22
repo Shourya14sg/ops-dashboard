@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { Usage } from '../usage/clean-usage';
-import { insights } from '../dashboard/metrics';
+import type { Usage } from '../../types/usage';
+import { insights } from './weekly-alerts';
 
 @Injectable()
 export class InsightsService {

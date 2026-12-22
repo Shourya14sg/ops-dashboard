@@ -1,25 +1,6 @@
-export interface Usage {
-  date: string;
-  service: string;
-  region: string;
-  requests: number;
-  errors: number;
-  p95_ms: number | null;
-  cost_usd: number | null;
-}
-
-interface Issue {
-  reason: string;
-  row?: number;
-  date?: string;
-  service?: string;
-}
-
-export function validDate(value: unknown): value is string {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
-    && Number.isFinite(Date.parse(value))
-    && new Date(value).toISOString().slice(0, 10) === value;
-}
+import type { Issue } from '../../types/api';
+import type { Usage, UsageCandidate } from '../../types/usage';
+import { validDate } from './valid-date';
 
 function nonNegative(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
@@ -34,7 +15,7 @@ export function cleanUsage(input: unknown) {
   const services = new Set<string>();
 
   // Prefer the canonical spelling when a second label collides on the same day.
-  const candidates: { record: Usage; row: number; canonical: boolean }[] = [];
+  const candidates: UsageCandidate[] = [];
   input.forEach((item, index) => {
     const row = index + 1;
     const { date, service, region, requests, errors, p95_ms, cost_usd } = item ?? {};

@@ -1,7 +1,8 @@
+import type { DashboardQuery } from '../../types/api';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Usage } from '../usage/clean-usage';
-import { Filters, UsageDataLoader } from '../usage/usage-data.loader';
-import { groupBy, summarize } from '../dashboard/metrics';
+import type { Usage } from '../../types/usage';
+import { UsageDataLoader } from '../usage/usage-data.loader';
+import { groupBy, summarize } from '../../common/metrics';
 
 @Injectable()
 export class ServiceCatalogService {
@@ -12,7 +13,7 @@ export class ServiceCatalogService {
       .map(([service, rows]) => ({ service, ...summarize(rows) }));
   }
 
-  detail(name: string, filters: Filters) {
+  detail(name: string, filters: DashboardQuery) {
     const service = name.trim().toLowerCase();
     if (!this.usageLoader.data.rows.some(row => row.service === service)) {
       throw new NotFoundException('Unknown service');

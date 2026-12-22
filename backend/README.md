@@ -30,9 +30,9 @@ curl 'http://localhost:3000/api/trends?service=search&from=2026-10-24&to=2026-10
 
 ## Data decisions
 
-- `src/usage` expects one record per service per day. It keeps 239 of 241 rows. It drops the October 12 duplicate and prefers the canonical payments row over the conflicting October 19 spelling. The missing gateway day remains a gap.
+- `src/modules/usage` expects one record per service per day. It keeps 239 of 241 rows. It drops the October 12 duplicate and prefers the canonical payments row over the conflicting October 19 spelling. The missing gateway day remains a gap.
 - Two missing P95 values and one negative cost become null. Other fields still count. Cost sums valid cents only, so the reported $16,713.25 is partial. Check `costRows` and `latencyRows` against `records`.
-- `src/dashboard` divides total errors by total requests and multiplies by 100. Zero traffic yields a null rate. `avgDailyP95Ms` averages available service-day P95 values and cannot represent an overall percentile.
+- `src/common/metrics.ts` divides total errors by total requests and multiplies by 100. Zero traffic yields a null rate. `avgDailyP95Ms` averages available service-day P95 values and cannot represent an overall percentile.
 - Insights compare the last seven days ending on the latest matching record with the preceding seven. Both weeks must be complete. An increase of at least 0.5 percentage points triggers an alert. Search rose from 0.8405% to 2.6951% in the final week.
 
 Codex helped implement and test the API. A next step would be to confirm whether the negative cost is a credit before including it in net spend.

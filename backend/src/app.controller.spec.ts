@@ -1,11 +1,11 @@
 import { Test } from '@nestjs/testing';
 import { AppController } from './app.controller';
 import { AppModule } from './app.module';
-import { DashboardController } from './dashboard/dashboard.controller';
-import { InsightsController } from './insights/insights.controller';
-import { ServicesController } from './services/services.controller';
-import { TrendsController } from './trends/trends.controller';
-import { UsageDataLoader } from './usage/usage-data.loader';
+import { DashboardController } from './modules/dashboard/dashboard.controller';
+import { InsightsController } from './modules/insights/insights.controller';
+import { ServicesController } from './modules/services/services.controller';
+import { TrendsController } from './modules/trends/trends.controller';
+import { UsageDataLoader } from './modules/usage/usage-data.loader';
 
 it('combines all four dashboard sections with a single filter pass', async () => {
   const app = await Test.createTestingModule({ imports: [AppModule] }).compile();

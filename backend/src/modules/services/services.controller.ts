@@ -1,21 +1,23 @@
+import { routes } from '../../config/paths';
+import type { DashboardQuery } from '../../types/api';
 import { Controller, Get, Param, Query } from '@nestjs/common';
-import { Filters, UsageDataLoader } from '../usage/usage-data.loader';
+import { UsageDataLoader } from '../usage/usage-data.loader';
 import { ServiceCatalogService } from './services.service';
 
-@Controller('api/services')
+@Controller(routes.api)
 export class ServicesController {
   constructor(
     private readonly service: ServiceCatalogService,
     private readonly usage: UsageDataLoader,
   ) {}
 
-  @Get()
-  list(@Query() filters: Filters) {
+  @Get(routes.services)
+  list(@Query() filters: DashboardQuery) {
     return this.service.list(this.usage.records(filters));
   }
 
-  @Get(':name')
-  detail(@Param('name') name: string, @Query() filters: Filters) {
+  @Get(routes.serviceDetail)
+  detail(@Param('name') name: string, @Query() filters: DashboardQuery) {
     return this.service.detail(name, filters);
   }
 }

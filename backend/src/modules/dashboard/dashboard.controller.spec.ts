@@ -1,10 +1,10 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { AppController } from '../app.controller';
+import { AppController } from '../../app.controller';
 import { InsightsController } from '../insights/insights.controller';
 import { ServicesController } from '../services/services.controller';
 import { TrendsController } from '../trends/trends.controller';
-import { AppModule } from '../app.module';
+import { AppModule } from '../../app.module';
 import { DashboardController } from './dashboard.controller';
 
 let app: TestingModule;

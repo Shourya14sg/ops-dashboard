@@ -1,9 +1,10 @@
+import type { Dashboard, DashboardQuery, Quality } from './types/api';
 import { Injectable } from '@nestjs/common';
-import { DashboardService } from './dashboard/dashboard.service';
-import { InsightsService } from './insights/insights.service';
-import { ServiceCatalogService } from './services/services.service';
-import { TrendsService } from './trends/trends.service';
-import { Filters, UsageDataLoader } from './usage/usage-data.loader';
+import { DashboardService } from './modules/dashboard/dashboard.service';
+import { InsightsService } from './modules/insights/insights.service';
+import { ServiceCatalogService } from './modules/services/services.service';
+import { TrendsService } from './modules/trends/trends.service';
+import { UsageDataLoader } from './modules/usage/usage-data.loader';
 
 @Injectable()
 export class AppService {
@@ -15,7 +16,7 @@ export class AppService {
     private readonly insights: InsightsService,
   ) {}
 
-  getDashboard(filters: Filters) {
+  getDashboard(filters: DashboardQuery): Dashboard {
     const rows = this.usage.records(filters);
     return {
       summary: this.dashboard.summary(rows),
@@ -25,7 +26,7 @@ export class AppService {
     };
   }
 
-  getDataQuality() {
+  getDataQuality(): Quality {
     return this.usage.data.quality;
   }
 }
